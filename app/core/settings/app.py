@@ -1,7 +1,7 @@
 import logging
 from typing import List, Dict, Any
 
-from pydantic import PostgresDsn, SecretStr, ConfigDict
+from pydantic import PostgresDsn, SecretStr, ConfigDict, RedisDsn
 from pydantic_settings import BaseSettings
 
 
@@ -13,13 +13,15 @@ class AppSettings(BaseSettings):
     redoc_url: str = "/redoc"
     title: str = "leco"
     version: str = "0.1.0"
+    pool_size: int = 10
 
     database_url: PostgresDsn
+    redis_url: RedisDsn
+
     max_connection_count: int = 10
     min_connection_count: int = 10
 
     secret_key: SecretStr
-
     api_prefix: str = "/api"
 
     jwt_token_prefix: str = "Token"
