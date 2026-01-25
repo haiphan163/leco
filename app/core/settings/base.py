@@ -13,7 +13,4 @@ class AppEnvTypes(Enum):
 class BaseAppSettings(BaseSettings):
     app_env: AppEnvTypes = AppEnvTypes.DEVELOPMENT
 
-    model_config = ConfigDict(
-        env_file=".env",
-        extra="ignore"
-    )
+    model_config = ConfigDict(env_file=".env", extra="ignore")

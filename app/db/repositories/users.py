@@ -7,16 +7,22 @@ from app.models.domain.users import UserInDB
 
 class UserRepository(BaseRepository):
     def get_user_by_email(self, email: str) -> UserInDB:
-        user_row: UserInDB | None = self.session.query(UserInDB).filter_by(email=email).first()
+        user_row: UserInDB | None = (
+            self.session.query(UserInDB).filter_by(email=email).first()
+        )
         if user_row:
             return user_row
         raise EntityDoesNotExist("user with email {0} does not exist".format(email))
 
     def get_user_by_username(self, username: str) -> UserInDB:
-        user_row: UserInDB | None = self.session.query(UserInDB).filter_by(username=username).first()
+        user_row: UserInDB | None = (
+            self.session.query(UserInDB).filter_by(username=username).first()
+        )
         if user_row:
             return user_row
-        raise EntityDoesNotExist("user with username {0} does not exist".format(username))
+        raise EntityDoesNotExist(
+            "user with username {0} does not exist".format(username)
+        )
 
     def create_user(self, username: str, email: str, password: str) -> UserInDB:
         user = UserInDB(username=username, email=email)
@@ -34,7 +40,7 @@ class UserRepository(BaseRepository):
             username: Optional[str] = None,
             email: Optional[str] = None,
             password: Optional[str] = None,
-            bio: Optional[str] = None
+            bio: Optional[str] = None,
     ) -> UserInDB:
         user = self.get_user_by_username(user.username)
         user.username = username or user.username

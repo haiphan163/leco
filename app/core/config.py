@@ -8,7 +8,7 @@ from app.core.settings.production import ProdAppSettings
 
 environment: Dict[AppEnvTypes, Type[AppSettings]] = {
     AppEnvTypes.PRODUCTION: ProdAppSettings,
-    AppEnvTypes.DEVELOPMENT: DevelopmentSettings
+    AppEnvTypes.DEVELOPMENT: DevelopmentSettings,
 }
 
 
