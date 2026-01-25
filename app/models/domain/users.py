@@ -1,8 +1,9 @@
-from sqlalchemy import String, DateTime
+from sqlalchemy import String
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.models.domain.base import BaseModel
 from app.services import security
+
 
 class UserInDB(BaseModel):
     __tablename__ = "users"
@@ -20,4 +21,3 @@ class UserInDB(BaseModel):
         salt = security.generate_salt()
         self.salt = salt
         self.hashed_password = security.get_password_hash(salt + password)
-

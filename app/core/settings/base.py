@@ -9,6 +9,7 @@ class AppEnvTypes(Enum):
     DEVELOPMENT = "DEVELOPMENT"
     TESTING = "TESTING"
 
+
 class BaseAppSettings(BaseSettings):
     app_env: AppEnvTypes = AppEnvTypes.DEVELOPMENT
 

@@ -22,4 +22,5 @@ def get_application() -> FastAPI:
 
     return application
 
+
 application = get_application()

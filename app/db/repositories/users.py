@@ -25,16 +25,16 @@ class UserRepository(BaseRepository):
         self.session.add(user)
         self.session.commit()
         self.session.refresh(user)
-        
+
         return user
 
     def update_user(
-        self,
-        user: UserInDB,
-        username: Optional[str] = None,
-        email: Optional[str] = None,
-        password: Optional[str] = None,
-        bio: Optional[str] = None
+            self,
+            user: UserInDB,
+            username: Optional[str] = None,
+            email: Optional[str] = None,
+            password: Optional[str] = None,
+            bio: Optional[str] = None
     ) -> UserInDB:
         user = self.get_user_by_username(user.username)
         user.username = username or user.username
