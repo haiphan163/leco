@@ -3,8 +3,13 @@ from typing import Optional
 from pydantic import BaseModel, EmailStr
 
 
+class UserInResponse(BaseModel):
+    email: EmailStr
+    username: str
+
+
 class UserInLogin(BaseModel):
-    email: str
+    email: EmailStr
     password: str
 
 
@@ -17,11 +22,3 @@ class UserInUpdate(BaseModel):
     email: Optional[EmailStr] = None
     password: Optional[str] = None
     bio: Optional[str] = None
-
-
-class UserWithToken(BaseModel):
-    token: str
-
-
-class UserInResponse(BaseModel):
-    user: UserWithToken
