@@ -22,10 +22,10 @@ def get_user_repository(db: Session = Depends(get_db)) -> UserRepository:
 
 @router.post("/login", response_model=UserInResponse, name="auth:login")
 async def login(
-        response: Response,
-        user_login: UserInLogin = Body(..., embed=True, alias="user"),
-        users_repo: UserRepository = Depends(get_user_repository),
-        settings: AppSettings = Depends(get_app_settings),
+    response: Response,
+    user_login: UserInLogin = Body(..., embed=True, alias="user"),
+    users_repo: UserRepository = Depends(get_user_repository),
+    settings: AppSettings = Depends(get_app_settings),
 ):
     wrong_login_error = HTTPException(
         status_code=status.HTTP_400_BAD_REQUEST,
@@ -69,10 +69,10 @@ async def login(
     name="auth:register",
 )
 async def register(
-        response: Response,
-        user_register: UserInRegistered = Body(..., embed=True, alias="user"),
-        users_repo: UserRepository = Depends(get_user_repository),
-        settings: AppSettings = Depends(get_app_settings),
+    response: Response,
+    user_register: UserInRegistered = Body(..., embed=True, alias="user"),
+    users_repo: UserRepository = Depends(get_user_repository),
+    settings: AppSettings = Depends(get_app_settings),
 ):
     if check_email_is_taken(repo=users_repo, email=str(user_register.email)):
         raise HTTPException(

@@ -6,6 +6,8 @@ from app.api.errors.http_error import http_error_handler
 from app.api.errors.validation_error import http422_error_handler
 from app.api.routes.api import api_router
 from app.core.config import get_app_settings
+from app.db.base import Base, engine
+from app.models.domain.users import UserInDB  # Import models to register them
 
 
 def get_application() -> FastAPI:
@@ -29,4 +31,12 @@ def get_application() -> FastAPI:
     return application
 
 
+def init_db() -> None:
+    Base.metadata.create_all(bind=engine)
+
+
 application = get_application()
+
+@application.on_event("startup")
+async def startup_event():
+    init_db()
