@@ -15,7 +15,7 @@ class UserInDB(BaseModel):
     hashed_password: Mapped[str] = mapped_column(String, default="")
 
     def check_password(self, password: str) -> bool:
-        return security.verify_password(password, self.hashed_password)
+        return security.verify_password(self.salt + password, self.hashed_password)
 
     def change_password(self, password: str) -> None:
         salt = security.generate_salt()
