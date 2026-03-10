@@ -1,3 +1,6 @@
 INCORRECT_LOGIN_INPUT = "Incorrect username or password"
 USER_NAME_TAKEN = "User name taken"
 EMAIL_TAKEN = "Email address taken"
+REFRESH_TOKEN_NOT_FOUND = "Refresh token not found"
+REFRESH_TOKEN_EXPIRED = "Refresh token has expired"
+REFRESH_TOKEN_REVOKED = "Refresh token has been revoked"

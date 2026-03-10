@@ -1,3 +1,4 @@
+import uuid
 from typing import Optional
 
 from app.db.errors import EntityDoesNotExist
@@ -23,6 +24,14 @@ class UserRepository(BaseRepository):
         raise EntityDoesNotExist(
             "user with username {0} does not exist".format(username)
         )
+
+    def get_user_by_id(self, user_id: uuid.UUID) -> UserInDB:
+        user_row: UserInDB | None = (
+            self.session.query(UserInDB).filter_by(id=user_id).first()
+        )
+        if user_row:
+            return user_row
+        raise EntityDoesNotExist(f"user with id {user_id} does not exist")
 
     def create_user(self, username: str, email: str, password: str) -> UserInDB:
         user = UserInDB(username=username, email=email)

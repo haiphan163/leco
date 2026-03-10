@@ -10,7 +10,7 @@ from app.models.schemas.jwt import JWTMeta, JWTUser
 
 JWT_SUBJECT = "access"
 ALGORITHM = "HS256"
-ACCESS_TOKEN_EXPIRE_MINUTES = 60 * 24 * 7  # one week
+ACCESS_TOKEN_EXPIRE_MINUTES = 15  # 15 minutes
 
 
 def create_jwt_token(

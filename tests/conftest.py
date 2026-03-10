@@ -14,6 +14,7 @@ def db_session():
     # Import after patching to avoid module-level engine connecting to postgres
     from app.db.base import Base
     from app.models.domain.problems import Problem  # noqa: F401 - register model
+    from app.models.domain.refresh_tokens import RefreshToken  # noqa: F401 - register model
     from app.models.domain.users import UserInDB  # noqa: F401 - register model
 
     engine = create_engine(

@@ -9,6 +9,7 @@ from app.core.config import get_app_settings
 from app.db.base import Base, engine
 from app.models.domain.users import UserInDB  # noqa: F401 - registers model
 from app.models.domain.problems import Problem  # noqa: F401 - registers model
+from app.models.domain.refresh_tokens import RefreshToken  # noqa: F401 - registers model
 
 
 def get_application() -> FastAPI:
