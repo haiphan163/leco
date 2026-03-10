@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-from app.api.routes import healthcheck, authentication
+from app.api.routes import authentication, healthcheck, problems
 
 api_router = APIRouter()
 api_router.include_router(
@@ -8,4 +8,7 @@ api_router.include_router(
 )
 api_router.include_router(
     authentication.router, tags=["authentication"], prefix="/authentication"
+)
+api_router.include_router(
+    problems.router, tags=["problems"], prefix="/problems"
 )

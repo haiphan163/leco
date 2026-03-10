@@ -7,7 +7,8 @@ from app.api.errors.validation_error import http422_error_handler
 from app.api.routes.api import api_router
 from app.core.config import get_app_settings
 from app.db.base import Base, engine
-from app.models.domain.users import UserInDB  # Import models to register them
+from app.models.domain.users import UserInDB  # noqa: F401 - registers model
+from app.models.domain.problems import Problem  # noqa: F401 - registers model
 
 
 def get_application() -> FastAPI:
