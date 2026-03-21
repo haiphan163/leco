@@ -40,6 +40,9 @@ class ProblemInResponse(BaseModel):
     tags: List[str]
     examples: List[Any]
     constraints: str
+    total_submitted: int
+    total_accepted: int
+    acceptance_rate: float
     created_at: datetime
     updated_at: datetime
 

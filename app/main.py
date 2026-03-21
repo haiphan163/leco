@@ -1,3 +1,5 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI, HTTPException
 from fastapi.exceptions import RequestValidationError
 from starlette.middleware.cors import CORSMiddleware
@@ -7,15 +9,25 @@ from app.api.errors.validation_error import http422_error_handler
 from app.api.routes.api import api_router
 from app.core.config import get_app_settings
 from app.db.base import Base, engine
-from app.models.domain.users import UserInDB  # noqa: F401 - registers model
 from app.models.domain.problems import Problem  # noqa: F401 - registers model
-from app.models.domain.refresh_tokens import RefreshToken  # noqa: F401 - registers model
+from app.models.domain.submissions import Submission  # noqa: F401 - registers model
+from app.models.domain.users import UserInDB  # noqa: F401 - registers model
+
+
+def init_db() -> None:
+    Base.metadata.create_all(bind=engine)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    init_db()
+    yield
 
 
 def get_application() -> FastAPI:
     settings = get_app_settings()
 
-    application = FastAPI(**settings.fastapi_kwargs)
+    application = FastAPI(**settings.fastapi_kwargs, lifespan=lifespan)
 
     application.add_middleware(
         CORSMiddleware,
@@ -33,12 +45,4 @@ def get_application() -> FastAPI:
     return application
 
 
-def init_db() -> None:
-    Base.metadata.create_all(bind=engine)
-
-
 application = get_application()
-
-@application.on_event("startup")
-async def startup_event():
-    init_db()

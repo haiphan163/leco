@@ -1,6 +1,6 @@
 import enum
 
-from sqlalchemy import Enum as SAEnum, JSON, String, Text
+from sqlalchemy import Enum as SAEnum, Float, JSON, String, Text, Integer
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.models.domain.base import BaseModel
@@ -24,3 +24,6 @@ class Problem(BaseModel):
     tags: Mapped[list] = mapped_column(JSON, default=list)
     examples: Mapped[list] = mapped_column(JSON, default=list)
     constraints: Mapped[str] = mapped_column(String, default="")
+    total_submitted: Mapped[int] = mapped_column(Integer, default=0)
+    total_accepted: Mapped[int] = mapped_column(Integer, default=0)
+    acceptance_rate: Mapped[float] = mapped_column(Float, default=0)

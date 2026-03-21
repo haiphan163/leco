@@ -15,6 +15,7 @@ def db_session():
     from app.db.base import Base
     from app.models.domain.problems import Problem  # noqa: F401 - register model
     from app.models.domain.refresh_tokens import RefreshToken  # noqa: F401 - register model
+    from app.models.domain.submissions import Submission  # noqa: F401 - register model
     from app.models.domain.users import UserInDB  # noqa: F401 - register model
 
     engine = create_engine(
@@ -73,6 +74,17 @@ def auth_client(client, registered_user):
     assert resp.status_code == 200
     # Cookie is set automatically by TestClient
     return client
+
+
+@pytest.fixture
+def sample_submission_payload():
+    return {
+        "submission": {
+            "problem_slug": "two-sum",
+            "code": "def twoSum(nums, target): pass",
+            "language": "python",
+        }
+    }
 
 
 @pytest.fixture
