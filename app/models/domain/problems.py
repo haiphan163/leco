@@ -24,6 +24,7 @@ class Problem(BaseModel):
     tags: Mapped[list] = mapped_column(JSON, default=list)
     examples: Mapped[list] = mapped_column(JSON, default=list)
     constraints: Mapped[str] = mapped_column(String, default="")
+    test_cases: Mapped[list] = mapped_column(JSON, default=list)
     total_submitted: Mapped[int] = mapped_column(Integer, default=0)
     total_accepted: Mapped[int] = mapped_column(Integer, default=0)
     acceptance_rate: Mapped[float] = mapped_column(Float, default=0)

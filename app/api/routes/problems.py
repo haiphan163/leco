@@ -76,6 +76,7 @@ async def create_problem(
         tags=problem_in.tags,
         examples=[e.model_dump() for e in problem_in.examples],
         constraints=problem_in.constraints,
+        test_cases=[tc.model_dump() for tc in problem_in.test_cases],
     )
     return ProblemInResponse.model_validate(problem)
 
@@ -93,6 +94,11 @@ async def update_problem(
             if problem_in.examples is not None
             else None
         )
+        test_cases = (
+            [tc.model_dump() for tc in problem_in.test_cases]
+            if problem_in.test_cases is not None
+            else None
+        )
         problem = problems_repo.update_problem(
             slug=slug,
             title=problem_in.title,
@@ -101,6 +107,7 @@ async def update_problem(
             tags=problem_in.tags,
             examples=examples,
             constraints=problem_in.constraints,
+            test_cases=test_cases,
         )
     except EntityDoesNotExist:
         raise HTTPException(

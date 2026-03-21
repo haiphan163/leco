@@ -1,4 +1,5 @@
 import re
+import uuid
 from typing import List, Optional
 
 from app.db.errors import EntityDoesNotExist
@@ -15,6 +16,12 @@ def _slugify(title: str) -> str:
 
 
 class ProblemRepository(BaseRepository):
+    def get_problem_by_id(self, problem_id: uuid.UUID) -> Problem:
+        problem = self.session.query(Problem).filter_by(id=problem_id).first()
+        if problem:
+            return problem
+        raise EntityDoesNotExist(f"problem with id '{problem_id}' does not exist")
+
     def get_problem_by_slug(self, slug: str) -> Problem:
         problem = self.session.query(Problem).filter_by(slug=slug).first()
         if problem:
@@ -49,6 +56,7 @@ class ProblemRepository(BaseRepository):
         tags: list,
         examples: list,
         constraints: str,
+        test_cases: list = None,
     ) -> Problem:
         slug = _slugify(title)
         if self.session.query(Problem).filter_by(slug=slug).first():
@@ -63,6 +71,7 @@ class ProblemRepository(BaseRepository):
             tags=tags,
             examples=examples,
             constraints=constraints,
+            test_cases=test_cases or [],
         )
         self.session.add(problem)
         self.session.commit()
@@ -78,6 +87,7 @@ class ProblemRepository(BaseRepository):
         tags: Optional[list] = None,
         examples: Optional[list] = None,
         constraints: Optional[str] = None,
+        test_cases: Optional[list] = None,
     ) -> Problem:
         problem = self.get_problem_by_slug(slug)
         if title is not None:
@@ -93,6 +103,8 @@ class ProblemRepository(BaseRepository):
             problem.examples = examples
         if constraints is not None:
             problem.constraints = constraints
+        if test_cases is not None:
+            problem.test_cases = test_cases
         self.session.commit()
         self.session.refresh(problem)
         return problem

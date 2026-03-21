@@ -1,14 +1,16 @@
 import uuid
 from typing import Optional
 
-from fastapi import APIRouter, Body, Depends, HTTPException
+from fastapi import APIRouter, BackgroundTasks, Body, Depends, HTTPException
 from sqlalchemy.orm import Session
 from starlette import status
 
 from app.api.dependencies import get_current_user
+from app.db.base import SessionLocal
 from app.db.errors import EntityDoesNotExist, NotAuthorized
 from app.db.repositories.submissions import SubmissionRepository
 from app.db.session import get_db
+from app.services.execution import execute_submission
 from app.models.domain.users import UserInDB
 from app.models.schemas.submissions import (
     SubmissionInCreate,
@@ -30,6 +32,7 @@ def get_submission_repository(db: Session = Depends(get_db)) -> SubmissionReposi
     name="submissions:create",
 )
 async def create_submission(
+    background_tasks: BackgroundTasks,
     submission_in: SubmissionInCreate = Body(..., embed=True, alias="submission"),
     submissions_repo: SubmissionRepository = Depends(get_submission_repository),
     current_user: UserInDB = Depends(get_current_user),
@@ -46,6 +49,14 @@ async def create_submission(
             status_code=status.HTTP_404_NOT_FOUND,
             detail=f"Problem '{submission_in.problem_slug}' not found",
         )
+    background_tasks.add_task(
+        execute_submission,
+        submission_id=submission.id,
+        problem_id=submission.problem_id,
+        code=submission_in.code,
+        language=submission_in.language,
+        db_session_factory=SessionLocal,
+    )
     return SubmissionInResponse.model_validate(submission)
 
 

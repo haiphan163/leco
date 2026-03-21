@@ -13,6 +13,11 @@ class ExampleItem(BaseModel):
     explanation: Optional[str] = None
 
 
+class TestCaseItem(BaseModel):
+    input: str
+    expected_output: str
+
+
 class ProblemInCreate(BaseModel):
     title: str
     description: str
@@ -20,6 +25,7 @@ class ProblemInCreate(BaseModel):
     tags: List[str] = []
     examples: List[ExampleItem] = []
     constraints: str = ""
+    test_cases: List[TestCaseItem] = []
 
 
 class ProblemInUpdate(BaseModel):
@@ -29,6 +35,7 @@ class ProblemInUpdate(BaseModel):
     tags: Optional[List[str]] = None
     examples: Optional[List[ExampleItem]] = None
     constraints: Optional[str] = None
+    test_cases: Optional[List[TestCaseItem]] = None
 
 
 class ProblemInResponse(BaseModel):

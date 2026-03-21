@@ -23,6 +23,7 @@ class AppSettings(BaseSettings):
 
     secret_key: SecretStr
     api_prefix: str = "/api"
+    judge0_url: str = "http://localhost:2358"
 
     jwt_token_prefix: str = "Token"
 
